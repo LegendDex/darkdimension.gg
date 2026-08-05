@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Dimension | Esports Dota 2 Team</title>
+    <style>
+        /* Общие стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0b0b0b;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Навигация (Фиксированное меню) */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(11, 11, 11, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .logo-text {
+            font-weight: 800;
+            font-size: 22px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .logo-text span {
+            color: #555555;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            margin-left: 30px;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #888888;
+        }
+
+        /* Полноэкранные секции */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 100px 20px;
+        }
+
+        /* Секция 1: Главная с ВАШИМ логотипом */
+        #home {
+            background: #0d0d0d;
+            text-align: center;
+        }
+
+        .main-logo-img {
+            max-width: 650px; /* Идеальный размер для вашего логотипа */
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            object-fit: contain;
+        }
+
+        /* Секция 2: О нас */
+        #about {
+            background-color: #090909;
+            width: 100%;
+        }
+
+        section h2 {
+            font-size: 36px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        section h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: #ffffff;
+            margin: 15px auto 0;
+        }
+
+        .about-text {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #a0a0a0;
+            max-width: 700px;
+            text-align: center;
+            margin: 0 auto;
+        }
+
+        /* Секция 3: Ростер / Игроки */
+        #roster {
+            background: #0d0d0d;
+            width: 100%;
+        }
+
+        .players-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            width: 100%;
+            max-width: 1200px;
+            margin-top: 40px;
+        }
+
+        /* Карточка игрока */
+        .player-card {
+            background: #121212;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            width: 220px;
+            border-radius: 4px;
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s;
+            text-align: center;
+            padding-bottom: 20px;
+        }
+
+        .player-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .player-photo {
+            width: 100%;
+            height: 260px;
+            background: #181818;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border-bottom: 2px solid #111111;
+        }
+        .p1 { background-image: url('p1.jpg'); background-size: cover; background-position: center; }
+        .p2 { background-image: url('p2.jpg'); background-size: cover; background-position: center; }
+        .p3 { background-image: url('p3.jpg'); background-size: cover; background-position: center; }
+        .p4 { background-image: url('p4.jpg'); background-size: cover; background-position: center; }
+        .p5 { background-image: url('p5.jpg'); background-size: cover; background-position: center; }
+
+
+        .player-photo::before {
+            content: '';
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: #2a2a2a;
+            font-weight: bold;
+        }
+
+        .player-role-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 4px 8px;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 2px;
+            color: #777777;
+        }
+
+        .player-nickname {
+            font-size: 20px;
+            font-weight: bold;
+            margin: 15px 0 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .player-name {
+            font-size: 12px;
+            color: #555555;
+            margin-bottom: 15px;
+        }
+
+        .player-info {
+            font-size: 12px;
+            color: #888888;
+            padding: 0 15px;
+            line-height: 1.5;
+            min-height: 60px;
+        }
+
+        /* Секция 4: Контакты */
+        #contacts {
+            background-color: #070707;
+            width: 100%;
+        }
+
+        .email-link {
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 20px;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .email-link:hover {
+            color: #888888;
+        }
+
+        .footer-text {
+            color: #333333;
+            font-size: 13px;
+            margin-top: 60px;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            header { padding: 20px; }
+            nav { display: none; }
+            section h2 { font-size: 28px; }
+            .main-logo-img { max-width: 90%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Меню -->
+    <header>
+        <div class="logo-text">Dark <span>Dimension</span></div>
+        <nav>
+            <a href="#home">Главная</a>
+            <a href="#about">О команде</a>
+            <a href="#roster">Состав</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+    </header>
+
+    <!-- Секция 1: Главная (ВАШ ЛОГОТИП СЮДА) -->
+    <section id="home">
+        <!-- Укажите точное имя файла вашей картинки вместо logo.jpg -->
+        <img src="logo.jpg" alt="Dark Dimension Logo" class="main-logo-img">
+    </section>
+
+    <!-- Секция 2: О нас -->
+    <section id="about">
+        <h2>О проекте</h2>
+        <div class="about-text">
+            <p>Добро пожаловать на официальный сайт киберспортивной организации Dark Dimension. Мы объединяем талантливых игроков в дисциплине Dota 2 для достижения высших результатов. Наша цель — построить сильную структуру, способную конкурировать на профессиональной сцене.</p>
+        </div>
+    </section>
+
+    <!-- Секция 3: Ростер -->
+    <section id="roster">
+        <h2>Наш состав</h2>
+        <div class="players-grid">
+            
+            <!-- Позиция 1 -->
+            <div class="player-card">
+                <div class="player-photo p1">
+                    <span class="player-role-badge">Carry</span>
+                </div>
+                <div class="player-nickname">Yarilo</div>
+                <div class="player-name">Ярослав Зетович</div>
+                <div class="player-info">
+                    Побивает рекорды по GPMу благодаря навыкам его предков, переданных им от Чингисхана.
+                </div>
+            </div>
+
+            <!-- Позиция 2 -->
+            <div class="player-card">
+                <div class="player-photo p2">
+                    <span class="player-role-badge">Midlane</span>
+                </div>
+                <div class="player-nickname">Straponchelo</div>
+                <div class="player-name">Егор Голубков</div>
+                <div class="player-info">
+                    Может выиграть не выигрываемое, но проебать не проигрываемое. Все любят его пятки.
+                </div>
+            </div>
+
+            <!-- Позиция 3 -->
+            <div class="player-card">
+                <div class="player-photo p3">
+                    <span class="player-role-badge">Offlane</span>
+                </div>
+                <div class="player-nickname">Zetnik</div>
+                <div class="player-name">Егор Андрусенко</div>
+                <div class="player-info">
+                    Светлая память...
+                </div>
+            </div>
+
+            <!-- Позиция 4 -->
+            <div class="player-card">
+                <div class="player-photo p4">
+                    <span class="player-role-badge">Support</span>
+                </div>
+                <div class="player-nickname">Pelmen</div>
+                <div class="player-name">С мясом</div>
+                <div class="player-info">
+                    Обожает пони, но ненавидит Флаттершай. Не проигрывает на течисе.
+                </div>
+            </div>
+
+            <!-- Позиция 5 -->
+            <div class="player-card">
+                <div class="player-photo p5">
+                    <span class="player-role-badge">Hard Support</span>
+                </div>
+                <div class="player-nickname">Mikromax</div>
+                <div class="player-name">Максим Чикатило</div>
+                <div class="player-info">
+                    Убил и изнасиловал более 15-ти 3-ёх летних девочек с аргументом, что они придерживались коммунистисческих взглядов. Не проигрывает на Андаинге и Рингмастере.
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Секция 4: Контакты -->
+    <section id="contacts">
+        <h2>Контакты</h2>
+        <div class="about-text" style="margin-bottom: 30px;">
+            По вопросам сотрудничества, медиа и организации тренировочных матчей (PRAC) обращайтесь на почту:
+        </div>
+        <a href="mailto:manager@darkdimension.gg" class="email-link">manager@darkdimension.gg</a>
+        <div class="footer-text">
+            &copy; 2026 Dark Dimension. Все права защищены.
+        </div>
+    </section>
+
+</body>
+</html>
